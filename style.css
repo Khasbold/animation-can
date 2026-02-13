@@ -1,0 +1,84 @@
+    .body {
+        margin: 0;
+        background: url(images/background.jpg) no-repeat center center fixed;
+        background-size: cover;
+    }
+    .banner {
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+    }
+    .banner .product {
+        width: 500px;
+        height: 500px;
+        position: absolute;
+        bottom: 170px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1;
+        transition: 0.7s;
+        --left: 0px;
+        display: flex;
+    }
+    .banner .product .soda {
+        background: var(--url) var(--left) 0,
+                    url(images/mockup.png);
+        background-size: 100% 100%, auto 100%;
+        background-position: var(--left) 0, center;
+        width: 280px;
+        aspect-ratio: 2 / 4;
+        background-blend-mode: multiply;
+        mask-image: url(images/mockup.png);
+        mask-size: auto 100%;
+        mask-repeat: no-repeat;
+        mask-position: center;
+        transition: 0.7s;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        
+    }
+    .banner .product:hover {
+        --left: -1000px;
+        transform: translateX(-50%) translateY(-120px);
+    }
+    .banner .rock {
+        position: absolute;
+        inset: 0 0 0 0;
+        pointer-events: none;
+    }
+    .banner .rock img:nth-child(1)  {
+        height: 170px;
+        left: 50%;
+        transform: translate(-50%);
+        bottom: -30px;
+    }
+    .banner:has(.product:hover) .rock img:nth-child(1) {
+        transform: translate(-50%) translateY(50px);
+    }
+    .banner .rock img:nth-child(2)  {
+        height: 50%;
+        left: 0;
+        bottom: 0;
+    }
+    .banner:has(.product:hover) .rock img:nth-child(2) {
+        transform: translate(-100px) translateY(100px);
+    }
+    .banner .rock img:nth-child(3)  {
+        height: 100%;
+        right: 0;
+        bottom: -100px;
+        rotate: -25deg;
+    }
+    .banner:has(.product:hover) .rock img:nth-child(3) {
+        transform: translate(100px) translateY(100px);
+    }
+    .banner .product .soda:nth-child(2) {
+        opacity: 0;
+    }
+    .banner .product:hover .soda:nth-child(2) {
+        opacity: 1;
+    }
+    .banner .product:hover .soda:nth-child(1) {
+        opacity: 0;
+    }
